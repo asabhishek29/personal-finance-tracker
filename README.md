@@ -6,6 +6,10 @@
 
 **A personal finance tracker for India — printed like a newspaper, not another grey dashboard.**
 
+### 🔴 Live: [personal-finance-tracker-abhishek-ce51.vercel.app](https://personal-finance-tracker-abhishek-ce51.vercel.app/welcome)
+
+Installable on Android & iPhone (PWA) — open the link, tap Install / Add to Home Screen.
+
 Income, expenses, budgets and savings goals in rupees, set in ink on ivory paper,
 ruled in vermilion red, and read every morning like the front page of your own economy.
 
