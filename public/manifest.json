@@ -1,0 +1,19 @@
+{
+    "background_color": "#f4f1ea",
+    "description": "Personal finance tracker for India.",
+    "display": "standalone",
+    "icons": [
+        {
+            "purpose": "any",
+            "sizes": "any",
+            "src": "/icon.svg",
+            "type": "image/svg+xml"
+        }
+    ],
+    "name": "The ₹ Ledger — Money, mastered",
+    "orientation": "portrait",
+    "scope": "/",
+    "short_name": "₹ Ledger",
+    "start_url": "/",
+    "theme_color": "#111111"
+}
