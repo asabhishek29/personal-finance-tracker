@@ -250,7 +250,7 @@ export default function Home() {
   const avgDaily = activeDays ? expenses / activeDays : 0;
   const [yy, mm] = month.split("-").map(Number);
   const daysInMonth = month ? new Date(yy, mm, 0).getDate() : 30;
-  const todayDay = month === new Date().toISOString().slice(0, 7) ? new Date().getDate() : daysInMonth;
+  const todayDay = date && month === date.slice(0, 7) ? Number(date.slice(8, 10)) : daysInMonth;
   const projected = todayDay ? (expenses / todayDay) * daysInMonth : expenses;
   const noSpendDays = daily.slice(0, todayDay).filter((d) => d.Expenses === 0).length;
   const insights = [
