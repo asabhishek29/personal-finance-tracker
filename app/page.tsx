@@ -71,13 +71,13 @@ export default function Home() {
   const [txns, setTxns] = useState<Txn[]>([]);
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [goals, setGoals] = useState<Goal[]>([]);
-  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
+  const [month, setMonth] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [type, setType] = useState("expense");
   const [amount, setAmount] = useState("");
   const [categoryId, setCategoryId] = useState("");
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState("");
   const [note, setNote] = useState("");
   const [method, setMethod] = useState("UPI");
   const [message, setMessage] = useState("");
@@ -132,7 +132,10 @@ export default function Home() {
         rows = (await supabase.from("categories").select("id, name, type").order("type").order("name")).data;
       }
       setCategories(rows ?? []);
-      loadAll(month);
+      const m = new Date().toISOString().slice(0, 7);
+      setMonth(m);
+      setDate(new Date().toISOString().slice(0, 10));
+      loadAll(m);
     }
     load();
     const onKey = (e: KeyboardEvent) => {
@@ -209,6 +212,7 @@ export default function Home() {
   const savingsRate = income > 0 ? Math.max(0, Math.round(((income - expenses) / income) * 100)) : 0;
 
   const daily = useMemo(() => {
+    if (!month) return [];
     const [y, mo] = month.split("-").map(Number);
     const days = new Date(y, mo, 0).getDate();
     return Array.from({ length: days }, (_, i) => {
@@ -245,7 +249,7 @@ export default function Home() {
   const activeDays = daily.filter((d) => d.Expenses > 0).length;
   const avgDaily = activeDays ? expenses / activeDays : 0;
   const [yy, mm] = month.split("-").map(Number);
-  const daysInMonth = new Date(yy, mm, 0).getDate();
+  const daysInMonth = month ? new Date(yy, mm, 0).getDate() : 30;
   const todayDay = month === new Date().toISOString().slice(0, 7) ? new Date().getDate() : daysInMonth;
   const projected = todayDay ? (expenses / todayDay) * daysInMonth : expenses;
   const noSpendDays = daily.slice(0, todayDay).filter((d) => d.Expenses === 0).length;
